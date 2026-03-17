@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hotel Inventory Manager</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <span class="header-icon">🏨</span>
+      <div>
+        <h1 class="header-title">Hotel Inventory Manager</h1>
+      </div>
+    </div>
+    <div class="header-branding">
+      <img src="/static/falconx-logo.png" alt="Falconx" class="falconx-logo-img">
+      <span>BY Falconx.in</span>
+    </div>
+  </div>
+</header>
+
+<main class="main-wrap">
+
+  <section class="upload-section">
+    <div class="upload-card" id="dropZone">
+      <div class="upload-icon">📂</div>
+      <h2 class="upload-heading">Upload Inventory Excel</h2>
+      <p class="upload-hint">Upload ERP purchase / stock sheet</p>
+
+      <label class="btn btn-primary upload-label" for="fileInput">
+        Choose File
+        <input type="file" id="fileInput" accept=".xlsx,.xls" hidden />
+      </label>
+
+      <p class="upload-filename" id="fileLabel">No file selected</p>
+
+      <button class="btn btn-accent" id="uploadBtn" disabled>
+        <span id="uploadBtnText">Process Inventory</span>
+        <span class="spinner" id="spinner" hidden></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="stats-bar hidden" id="statsBar">
+    <div class="stat-chip">
+      <span class="stat-value" id="totalItems">–</span>
+      <span class="stat-label">Total Variants</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-value" id="totalCats">–</span>
+      <span class="stat-label">Categories</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-value" id="activeCatCount">–</span>
+      <span class="stat-label">In Category</span>
+    </div>
+  </section>
+
+  <section class="controls-bar hidden" id="controlsBar">
+    <div class="controls-left">
+      <label class="select-label">Category</label>
+      <div class="select-wrap">
+        <select id="categorySelect"></select>
+        <select id="subcategorySelect" style="margin-left:8px"></select>
+      </div>
+    </div>
+
+    <div class="controls-right">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search item / code / subcategory..." disabled />
+      </div>
+      <button class="btn btn-sm btn-outline" id="resetBtn">↩ Upload New File</button>
+    </div>
+  </section>
+
+  <section class="items-section hidden" id="itemsSection">
+
+    <div class="items-header">
+      <h2 class="items-cat-title" id="itemsCatTitle">Category</h2>
+      <span class="items-count-badge" id="itemsCountBadge">0</span>
+    </div>
+
+    <div class="pagination-bar" id="paginationTop" hidden>
+      <button class="btn btn-sm btn-outline" id="prevPageTop">‹ Prev</button>
+      <span class="page-info" id="pageInfoTop"></span>
+      <button class="btn btn-sm btn-outline" id="nextPageTop">Next ›</button>
+    </div>
+
+    <div class="items-grid" id="itemsGrid"></div>
+
+    <div class="pagination-bar" id="paginationBottom" hidden>
+      <button class="btn btn-sm btn-outline" id="prevPageBottom">‹ Prev</button>
+      <span class="page-info" id="pageInfoBottom"></span>
+      <button class="btn btn-sm btn-outline" id="nextPageBottom">Next ›</button>
+    </div>
+
+  </section>
+
+  <div class="empty-state hidden" id="emptyState">
+    <p id="emptyMsg">No items found.</p>
+  </div>
+
+</main>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
